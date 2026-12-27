@@ -1,0 +1,40 @@
+{
+  "name": "Trade-Checklist",
+  "short_name": "Trade-Checklist",
+  "description": "11-Punkte Trade-Checklist für Swing- und Options-Trades. Lokal, offline, unter 60 Sekunden.",
+  "lang": "de-DE",
+  "dir": "ltr",
+  "start_url": "/trade-checklist/",
+  "scope": "/trade-checklist/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0a0e13",
+  "theme_color": "#0a0e13",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

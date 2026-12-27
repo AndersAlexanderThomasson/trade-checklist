@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="de-DE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e13">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Trade-Checklist">
+  <meta name="description" content="11-Punkte Trade-Checklist für Swing- und Options-Trades. Lokal, offline, unter 60 Sekunden.">
+  <title>Trade-Checklist</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <img class="brand-icon" src="./icons/icon-192.png" width="28" height="28" alt="">
+        <div>
+          <h1>Trade-Checklist</h1>
+          <p class="brand-sub">11 Punkte · unter 60 Sekunden</p>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Bereiche">
+        <button class="tab is-active" role="tab" id="tab-check" aria-selected="true" aria-controls="panel-check" data-tab="check">Checkliste</button>
+        <button class="tab" role="tab" id="tab-history" aria-selected="false" aria-controls="panel-history" data-tab="history">Verlauf &amp; Export</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="panel is-active" id="panel-check" role="tabpanel" aria-labelledby="tab-check">
+        <div class="progress-row">
+          <div class="progress-meta">
+            <span id="progress-label">0 / 11</span>
+            <span class="progress-hint">Fortschritt</span>
+          </div>
+          <div class="dir-toggle" role="group" aria-label="Richtung">
+            <button type="button" class="dir-btn" data-dir="long" id="dir-long">Long</button>
+            <button type="button" class="dir-btn" data-dir="short" id="dir-short">Short</button>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <article class="item" data-item="1">
+          <header class="item-head">
+            <span class="item-num">1</span>
+            <h2>Ticker</h2>
+            <span class="item-done" data-done="1" hidden>✓</span>
+          </header>
+          <input class="field ticker-field" id="ticker" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="z. B. TSLA" aria-label="Ticker">
+          <div class="chips" id="ticker-chips" aria-label="Ticker-Schnellwahl"></div>
+        </article>
+
+        <article class="item" data-item="2">
+          <header class="item-head">
+            <span class="item-num">2</span>
+            <h2>Einsatz % von Kontostand</h2>
+            <span class="item-done" data-done="2" hidden>✓</span>
+          </header>
+          <div class="chips" id="size-chips">
+            <button type="button" class="chip" data-size="0.5">0.5%</button>
+            <button type="button" class="chip" data-size="1">1%</button>
+            <button type="button" class="chip" data-size="2">2%</button>
+            <button type="button" class="chip" data-size="3">3%</button>
+            <button type="button" class="chip" data-size="5">5%</button>
+            <button type="button" class="chip" data-size="10">10%</button>
+          </div>
+          <div class="inline-field">
+            <input class="field" id="size-custom" type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="Eigener Wert" aria-label="Einsatz in Prozent">
+            <span class="suffix">%</span>
+          </div>
+        </article>
+
+        <article class="item" data-item="3">
+          <header class="item-head">
+            <span class="item-num">3</span>
+            <h2>Signal / Muster</h2>
+            <span class="item-done" data-done="3" hidden>✓</span>
+          </header>
+          <div class="chips" id="signal-chips">
+            <button type="button" class="chip" data-signal="Breakout">Breakout</button>
+            <button type="button" class="chip" data-signal="Retest">Retest</button>
+            <button type="button" class="chip" data-signal="Pullback">Pullback</button>
+            <button type="button" class="chip" data-signal="Reversal">Reversal</button>
+            <button type="button" class="chip" data-signal="Flag / Keil">Flag / Keil</button>
+            <button type="button" class="chip" data-signal="S/R">S/R</button>
+          </div>
+          <input class="field" id="signal-note" type="text" maxlength="80" placeholder="Kurznotiz (optional)" aria-label="Signal-Notiz">
+        </article>
+
+        <article class="item" data-item="4">
+          <header class="item-head">
+            <span class="item-num">4</span>
+            <h2>Timeframe</h2>
+            <span class="item-done" data-done="4" hidden>✓</span>
+          </header>
+          <div class="chips chips-equal" id="tf-chips">
+            <button type="button" class="chip" data-tf="15m">15m</button>
+            <button type="button" class="chip" data-tf="1h">1h</button>
+            <button type="button" class="chip" data-tf="4h">4h</button>
+            <button type="button" class="chip" data-tf="1D">1D</button>
+            <button type="button" class="chip" data-tf="1W">1W</button>
+          </div>
+        </article>
+
+        <article class="item" data-item="5">
+          <header class="item-head">
+            <span class="item-num">5</span>
+            <h2>Option expiration date</h2>
+            <span class="item-done" data-done="5" hidden>✓</span>
+          </header>
+          <div class="chips" id="exp-chips">
+            <button type="button" class="chip" data-exp="stock">Aktie / kein Ablauf</button>
+            <button type="button" class="chip" data-exp="30">+30 DTE</button>
+            <button type="button" class="chip" data-exp="60">+60 DTE</button>
+            <button type="button" class="chip" data-exp="90">+90 DTE</button>
+            <button type="button" class="chip" data-exp="180">+180 DTE</button>
+          </div>
+          <div class="date-row">
+            <input class="field" id="expiration" type="date" aria-label="Ablaufdatum">
+            <span class="dte-badge" id="dte-badge" hidden></span>
+          </div>
+        </article>
+
+        <article class="item" data-item="6" id="delta-item">
+          <header class="item-head">
+            <span class="item-num">6</span>
+            <h2>Delta</h2>
+            <span class="item-optional" id="delta-optional" hidden>optional</span>
+            <span class="item-done" data-done="6" hidden>✓</span>
+          </header>
+          <div class="chips chips-equal" id="delta-chips">
+            <button type="button" class="chip" data-delta="0.30">0.30</button>
+            <button type="button" class="chip" data-delta="0.50">0.50</button>
+            <button type="button" class="chip" data-delta="0.60">0.60</button>
+            <button type="button" class="chip" data-delta="0.70">0.70</button>
+            <button type="button" class="chip" data-delta="0.80">0.80</button>
+            <button type="button" class="chip" data-delta="1.00">1.00</button>
+          </div>
+          <input class="field" id="delta-custom" type="number" inputmode="decimal" min="0" max="1" step="0.01" placeholder="Eigenes Delta" aria-label="Delta">
+        </article>
+
+        <article class="item" data-item="7">
+          <header class="item-head">
+            <span class="item-num">7</span>
+            <h2>EW count</h2>
+            <span class="item-done" data-done="7" hidden>✓</span>
+          </header>
+          <div class="chips chips-equal" id="ew-chips">
+            <button type="button" class="chip" data-ew="W1">W1</button>
+            <button type="button" class="chip" data-ew="W2">W2</button>
+            <button type="button" class="chip" data-ew="W3">W3</button>
+            <button type="button" class="chip" data-ew="W4">W4</button>
+            <button type="button" class="chip" data-ew="W5">W5</button>
+            <button type="button" class="chip" data-ew="A">A</button>
+            <button type="button" class="chip" data-ew="B">B</button>
+            <button type="button" class="chip" data-ew="C">C</button>
+          </div>
+          <input class="field" id="ew-note" type="text" maxlength="60" placeholder="Exakter Count (optional)" aria-label="EW-Count Notiz">
+        </article>
+
+        <article class="item" data-item="8">
+          <header class="item-head">
+            <span class="item-num">8</span>
+            <h2>EW confluence</h2>
+            <span class="item-done" data-done="8" hidden>✓</span>
+          </header>
+          <button type="button" class="big-check" id="ew-conf-check" aria-pressed="false">
+            <span class="big-check-box" aria-hidden="true"></span>
+            <span>Geprüft</span>
+          </button>
+          <div class="chips" id="ew-tag-chips">
+            <button type="button" class="chip" data-ewtag="Fib">Fib</button>
+            <button type="button" class="chip" data-ewtag="Kanal">Kanal</button>
+            <button type="button" class="chip" data-ewtag="S/R">S/R</button>
+          </div>
+          <input class="field" id="ew-conf-note" type="text" maxlength="80" placeholder="Kurznotiz (optional)" aria-label="EW-Confluence Notiz">
+        </article>
+
+        <article class="item" data-item="9">
+          <header class="item-head">
+            <span class="item-num">9</span>
+            <h2>RSI check</h2>
+            <span class="item-done" data-done="9" hidden>✓</span>
+          </header>
+          <button type="button" class="big-check" id="rsi-check" aria-pressed="false">
+            <span class="big-check-box" aria-hidden="true"></span>
+            <span>Geprüft</span>
+          </button>
+          <div class="chips" id="rsi-chips">
+            <button type="button" class="chip" data-rsi="Bullish">Bullish</button>
+            <button type="button" class="chip" data-rsi="Neutral">Neutral</button>
+            <button type="button" class="chip" data-rsi="Bearish">Bearish</button>
+            <button type="button" class="chip" data-rsi="Divergenz">Divergenz</button>
+          </div>
+        </article>
+
+        <article class="item" data-item="10">
+          <header class="item-head">
+            <span class="item-num">10</span>
+            <h2>Sektor check</h2>
+            <span class="item-done" data-done="10" hidden>✓</span>
+          </header>
+          <button type="button" class="big-check" id="sector-check" aria-pressed="false">
+            <span class="big-check-box" aria-hidden="true"></span>
+            <span>Geprüft</span>
+          </button>
+          <div class="chips" id="sector-chips">
+            <button type="button" class="chip" data-sector="Stark">Stark</button>
+            <button type="button" class="chip" data-sector="Neutral">Neutral</button>
+            <button type="button" class="chip" data-sector="Schwach">Schwach</button>
+          </div>
+        </article>
+
+        <article class="item" data-item="11">
+          <header class="item-head">
+            <span class="item-num">11</span>
+            <h2>Macro check</h2>
+            <span class="item-done" data-done="11" hidden>✓</span>
+          </header>
+          <button type="button" class="big-check" id="macro-check" aria-pressed="false">
+            <span class="big-check-box" aria-hidden="true"></span>
+            <span>Geprüft</span>
+          </button>
+          <div class="chips" id="macro-chips">
+            <button type="button" class="chip" data-macro="Rückenwind">Rückenwind</button>
+            <button type="button" class="chip" data-macro="Neutral">Neutral</button>
+            <button type="button" class="chip" data-macro="Gegenwind">Gegenwind</button>
+          </div>
+        </article>
+
+        <p class="local-note">Alles bleibt lokal auf diesem Gerät. Keine Server, keine Konten.</p>
+      </section>
+
+      <section class="panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
+        <div class="history-toolbar">
+          <label class="filter-label" for="ticker-filter">Ticker filtern</label>
+          <input class="field" id="ticker-filter" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Alle Ticker">
+          <div class="export-row">
+            <button type="button" class="btn btn-ghost" id="export-csv">CSV</button>
+            <button type="button" class="btn btn-ghost" id="export-json">JSON</button>
+          </div>
+        </div>
+        <p class="history-count" id="history-count">0 Checks gespeichert</p>
+        <div id="history-list" class="history-list"></div>
+        <div class="empty-state" id="history-empty">
+          <p>Noch keine Checks.</p>
+          <p>Speichere den ersten Trade-Check in der Checkliste.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="action-bar" id="action-bar">
+      <div class="ready-badge" id="ready-badge" data-level="red">
+        <span class="ready-dot" aria-hidden="true"></span>
+        <span id="ready-text">Rot · 0/11</span>
+      </div>
+      <div class="action-btns">
+        <button type="button" class="btn btn-ghost" id="btn-reset">Neu / Leeren</button>
+        <button type="button" class="btn btn-primary" id="btn-save">Check speichern</button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>Bitte JavaScript aktivieren, um die Trade-Checklist zu nutzen.</noscript>
+  <script src="./js/app.js"></script>
+</body>
+</html>
